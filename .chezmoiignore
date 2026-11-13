@@ -33,3 +33,9 @@ tailscale-cli.sh
 Library/Application Support/iTerm2/DynamicProfiles/dotfiles.json
 iterm-font.sh
 {{ end -}}
+
+# Alpaca credentials are local secrets, never managed by chezmoi.
+.config/alpaca-mcp/credentials.env
+{{ if ne .machine_type "personal" -}}
+.config/alpaca-mcp
+{{ end -}}

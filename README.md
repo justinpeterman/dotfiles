@@ -146,3 +146,25 @@ chezmoi apply
 | direnv | Per-directory env vars |
 | ripgrep | Fast search |
 | eza | Modern `ls` |
+
+## Alpaca MCP (personal machine, read-only)
+
+`Brewfile.personal` installs Homebrew `uv`. The personal-only chezmoi hook installs the official `alpaca-mcp-server==2.4.1` and registers `alpaca-readonly` with Codex. A small launcher uses FastMCP's server-side allowlist to expose only 16 account, activity, order-status, position and asset/calendar reads. It rejects other tools, including account configuration writes, order submission/cancellation and liquidation. No HTTP server is exposed.
+
+After applying, restart/reload the MCP client to discover the new server. The existing hook does not replace an already registered server; inspect a conflicting registration before changing it.
+
+### Private credentials
+
+Create `~/.config/alpaca-mcp/credentials.env` locally with permissions `600`, containing `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, and explicit `ALPACA_PAPER_TRADE=false` for the live account or `true` for paper. Never put credentials in this repository, shell arguments, chat, or the Codex config. The launcher parses this file without executing it. `ALPACA_MCP_ENV_FILE` can identify another private file with these same keys. Missing credentials or an unspecified mode stops startup.
+
+The Daybreaker development `.env` uses different key names and was configured for paper at installation; it was not copied or relabeled as live. A live account read must verify the expected account identity before using its data for reconciliation.
+
+### Updates and verification
+
+Keep the version in both the hook and launcher aligned. Re-review the official tool names and behavior before upgrading. `readonly_server()` supports local in-process FastMCP Client testing with dummy keys: assert the listed tools exactly equal `READ_TOOLS`, attempt a disabled tool and verify no HTTP request occurs. Installation verification on November 12, 2026 passed for all 16 names and rejected account-config, order-placement, cancel-all and close-all calls with zero HTTP requests. This does not verify live authentication.
+
+The official package offers account activities and fee fields but no dedicated statement/trade-confirmation download in this allowlist. MCP access does not itself establish historical posting semantics.
+
+Sources: https://github.com/alpacahq/alpaca-mcp-server and https://docs.alpaca.markets/us/docs/trading-api-mcp .
+
+Use `chezmoi --source ~/workspace/dotfiles apply` when this checkout differs from your configured chezmoi source.

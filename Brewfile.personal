@@ -2,6 +2,8 @@
 brew "ffmpeg"
 brew "yt-dlp"
 brew "cocoapods"
+# Official Alpaca MCP Python runtime (personal machine only).
+brew "uv"
 
 # ── Apps ─────────────────────────────────────────────────────
 cask "conductor"

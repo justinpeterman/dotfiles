@@ -1,0 +1,13 @@
+{{ if eq .machine_type "personal" -}}
+#!/usr/bin/env bash
+# hash-launcher: {{ include "dot_config/alpaca-mcp/readonly.py" | sha256sum }}
+set -euo pipefail
+# Absolute Homebrew path avoids a stale mise uv shim.
+uv_bin="$(/opt/homebrew/bin/brew --prefix uv)/bin/uv"
+"$uv_bin" tool install 'alpaca-mcp-server==2.4.1'
+alpaca_python="$("$uv_bin" tool dir)/alpaca-mcp-server/bin/python"
+if ! /opt/homebrew/bin/codex mcp get alpaca-readonly >/dev/null 2>&1; then
+  /opt/homebrew/bin/codex mcp add alpaca-readonly -- "$alpaca_python" "$HOME/.config/alpaca-mcp/readonly.py"
+fi
+# Credentials remain outside chezmoi. Missing credentials fail closed at startup.
+{{ end -}}
