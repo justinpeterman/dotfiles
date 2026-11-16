@@ -147,9 +147,9 @@ chezmoi apply
 | ripgrep | Fast search |
 | eza | Modern `ls` |
 
-## Alpaca MCP (personal machine, read-only)
+## Alpaca MCP (all machines, read-only)
 
-`Brewfile.personal` installs Homebrew `uv`. The personal-only chezmoi hook installs the official `alpaca-mcp-server==2.4.1` and registers `alpaca-readonly` with Codex. A small launcher uses FastMCP's server-side allowlist to expose only 16 account, activity, order-status, position and asset/calendar reads. It rejects other tools, including account configuration writes, order submission/cancellation and liquidation. No HTTP server is exposed.
+The shared `Brewfile` installs Homebrew `uv`. The chezmoi hook installs the official `alpaca-mcp-server==2.4.1` and registers `alpaca-readonly` with Codex. A small launcher uses FastMCP's server-side allowlist to expose only 16 account, activity, order-status, position and asset/calendar reads. It rejects other tools, including account configuration writes, order submission/cancellation and liquidation. No HTTP server is exposed.
 
 After applying, restart/reload the MCP client to discover the new server. The existing hook does not replace an already registered server; inspect a conflicting registration before changing it.
 

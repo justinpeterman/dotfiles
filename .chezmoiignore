@@ -36,6 +36,3 @@ iterm-font.sh
 
 # Alpaca credentials are local secrets, never managed by chezmoi.
 .config/alpaca-mcp/credentials.env
-{{ if ne .machine_type "personal" -}}
-.config/alpaca-mcp
-{{ end -}}

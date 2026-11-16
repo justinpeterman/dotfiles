@@ -19,6 +19,8 @@ brew "gh"
 brew "openjdk@21"
 brew "jenv"
 brew "gradle"
+# Official Alpaca MCP Python runtime.
+brew "uv"
 
 # ── Shared Fonts ────────────────────────────────────────────────────
 cask "font-jetbrains-mono-nerd-font"
