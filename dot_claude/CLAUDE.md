@@ -17,7 +17,7 @@
 ## Python — pyenv
 - Manager: `pyenv`
 - Installed: `system`, `3.14.4`
-- Global default: `system` (system `python3` is 3.14.4 at `/opt/homebrew/bin/python3`)
+- Global default: `system` (system `python3` is Homebrew `python@3.15`, 3.15.2, at `/opt/homebrew/bin/python3`)
 - Bare `python` (no 3) is not on PATH — use `python3`.
 - Switch the pyenv-managed version per project with `pyenv local 3.14.4`, or set it globally with `pyenv global 3.14.4`.
 
