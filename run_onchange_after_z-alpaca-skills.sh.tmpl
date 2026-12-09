@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Provision Alpaca integration guidance for Claude Code and Codex.
+set -euo pipefail
+
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+cd "$HOME"
+echo "→ Installing Alpaca integration skills for Claude Code and Codex..."
+mise exec -- npx --yes skills add alpacahq/alpaca-skills \
+  --skill alpaca-broker-integration alpaca-broker-money-precision \
+  alpaca-broker-reconciliation-idempotency alpaca-broker-sse-events \
+  alpaca-broker-rate-limits-resilience \
+  --global --agent claude-code --agent codex --yes
+echo "✓ Alpaca integration skills installed"
